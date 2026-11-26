@@ -84,9 +84,24 @@ Il percorso sulla sicurezza dei sistemi Agentic è strutturato in **5 Moduli log
 
 ---
 
-### 🎯 MODULO 2: AGENT HIJACKING *(In Lavorazione)*
-*Studio delle tecniche con cui gli attaccanti deviano l'obiettivo originale dell'agente e delle relative strategie di rilevamento e blocco.*
-* *Focus:* Goal Hijacking (ASI01), Prompt Injection multi-turno mirata al piano di esecuzione, manipolazione delle istruzioni di sistema a runtime e tecniche di resilienza dell'orchestratore.
+### 🎯 MODULO 2: AGENT HIJACKING
+*Studio approfondito della manipolazione degli obiettivi (Goal Hijacking), della meccanica interna dei transformer e delle strategie di difesa contro exploit zero-click.*
+
+* [**`07-agentic-ai-goal-hijacking-asi01-and-token-mechanics.md`**](07-agentic-ai-goal-hijacking-asi01-and-token-mechanics.md)  
+  *Vulnerabilità OWASP ASI01, Confusione Dati/Istruzioni, Sequenza Lineare dei Token e Persistenza nell'Agentic Loop.*  
+  * **Definizione e Causa Radice di ASI01:** Dirottamento del *Goal* operativo; debolezza intrinseca nella separazione tra istruzioni operative e contenuti informativi passivi (*data vs instructions*).
+  * **I Cinque Vettori di Manipolazione:** Prompt-based manipulation, deceptive tool output, malicious artefacts, forged A2A messages e poisoned external data.
+  * **ASI01 vs LLM01:** Dal singolo turno testuale all'escalation critica multi-step con esecuzione reale su tool, DB e memoria persistente.
+  * **Sotto il Cofano (*LLM Internals*):** La singola sequenza lineare e piatta di token; ruoli (`system`, `user`, `tool_result`) come abitudini probabilistiche apprese e non barriere hardware/deterministiche; competizione interpretativa nell'attenzione.
+  * **L'Agentic Loop e la Goal Persistence:** Come il ciclo iterativo ReAct amplifica e radica l'obiettivo malevolo a causa dell'amnesia di provenienza e della rilettura integrale della finestra di contesto ad ogni passo.
+
+* [**`08-agentic-ai-zero-click-echoleak-and-defense-in-depth.md`**](08-agentic-ai-zero-click-echoleak-and-defense-in-depth.md)  
+  *Attacchi Zero-Click, Caso Studio EchoLeak (CVE-2025-32711), Evasione XPIA e Defense-in-Depth.*  
+  * **Gli Attacchi Zero-Click negli Agenti AI:** L'elaborazione automatica come vettore di compromissione silenziosa; precedenti storici (FORCEDENTRY su iMessage e WhatsApp VoIP bug); l'agente come amplificatore di rischio.
+  * **Caso Studio EchoLeak (CVE-2025-32711):** Sfruttamento di Microsoft 365 Copilot tramite iniezione multi-chunk via email (onboarding, assenze) ottimizzata per il retrieval semantico RAG.
+  * **Evasione delle Difese (Bypass XPIA):** Perché il classificatore di prompt injection di Microsoft ha fallito: la tecnica linguistica delle direttive rivolte all'utente umano anziché all'IA.
+  * **Le 9 Mitigazioni OWASP per ASI01:** Validazione dell'intento a runtime, intent capsules firmate, blocco dei system prompt, sanitizzazione delle fonti RAG e monitoraggio del goal drift.
+  * **Defense-in-Depth Applicata:** Architettura difensiva a quattro strati per intercettare e bloccare attacchi zero-click anche in caso di evasione del classificatore di input.
 
 ---
 
