@@ -39,23 +39,16 @@ Un percorso didattico e operativo completo suddiviso in 10 fasi logiche:
 ---
 
 ### 2. 🦾 [Agentic AI Security](agentic-ai-security/README.md)
-Percorso specialistico focalizzato sull'architettura, sul threat modeling e sulle tecniche di difesa per sistemi ad agenti autonomi ed ecosistemi multi-agent (allineato ai 5 moduli del percorso **TryHackMe Agentic AI Security**):
+Percorso specialistico su architettura, threat modeling e difesa per agenti autonomi ed ecosistemi multi-agent (allineato ai 5 moduli del percorso **TryHackMe Agentic AI Security**):
 * **Modulo 1 - Agentic AI Fundamentals:**
-  * [01. Architecture, Patterns & Protocols](agentic-ai-security/01-agentic-ai-architecture-and-protocols.md) — The Agentic Loop, ciclo ReAct e grounding, anatomia JSON dei Tool, progettazione ACI (*Agent-Computer Interface*), topologia *Orchestrator-Workers* (tool wrapping/handoffs) e protocolli standard esterni (**MCP** per tool/risorse e **A2A** per la delega inter-agente).
-  * [02. Threat Modeling & Least Agency](agentic-ai-security/02-agentic-ai-threat-modeling-and-least-agency.md) — Escalation della superficie d'attacco, principio di **Least Agency** (OWASP LLM06), governance IAM con i 4 pilastri pratici (*Time-Boxed, One Credential, Tool-Bound, Tracked Inheritance*), matrice dei vettori d'attacco e standard OWASP ASI01/ASI04.
-  * [03. Attack Surfaces & Trust Boundaries](agentic-ai-security/03-agentic-ai-attack-surfaces-and-trust-boundaries.md) — Metodologia di threat modelling agentico, caso studio TryTrainMe e blast radii, i 4 pilastri (Assets, Components, Data Flows, Trust Boundaries), la transizione *From Influence to Authority* e la catena di propagazione sistemica.
-  * [04. Threat Classification & Prioritization](agentic-ai-security/04-agentic-ai-threat-classification-stride-and-prioritization.md) — Mappatura STRIDE per sistemi autonomi, OWASP Agentic Threats su 7 aree, correlazione OWASP Top 10 (ASI01–ASI10), scenario pratico di manipolazione dei ticket, i 5 fattori di prioritizzazione e template per *Security Finding* azionabili.
-  * [05. Observability, Logging & Active Controls](agentic-ai-security/05-agentic-ai-observability-audit-logging-and-active-controls.md) — Il framework "Four Stages, Four Records" (caso Replit), Inspector vs Audit Log immutabili, identità di servizio (`identity=`), controlli attivi a runtime (Guardrail, Checkpoint HITL, Kill Switch out-of-band), baselining, drift detection, regole SIEM e checklist di platform readiness.
-  * [06. DFIR Lab & Incident Investigation](agentic-ai-security/06-agentic-ai-dfir-lab-forensics-and-incident-investigation.md) — Walkthrough forense pratico (TryTrainMe), profilazione baseline ordinaria, procedura di triangolazione delle autorizzazioni (caso `S-40122`), investigazione di Shared Memory Poisoning, analisi forense dell'incidente `S-40126` (esfiltrazione `log-agent`, parameter drift, missing records) e Incident Report esecutivo.
+  * **Fase 1 - Architettura & Least Agency:** [01. Architecture, Patterns & Protocols](agentic-ai-security/01-agentic-ai-architecture-and-protocols.md) e [02. Threat Modeling & Least Agency](agentic-ai-security/02-agentic-ai-threat-modeling-and-least-agency.md).
+  * **Fase 2 - Superfici d'Attacco & STRIDE:** [03. Attack Surfaces & Trust Boundaries](agentic-ai-security/03-agentic-ai-attack-surfaces-and-trust-boundaries.md) e [04. Threat Classification & Prioritization](agentic-ai-security/04-agentic-ai-threat-classification-stride-and-prioritization.md).
+  * **Fase 3 - Osservabilità & DFIR Lab:** [05. Observability, Logging & Active Controls](agentic-ai-security/05-agentic-ai-observability-audit-logging-and-active-controls.md) e [06. DFIR Lab & Incident Investigation](agentic-ai-security/06-agentic-ai-dfir-lab-forensics-and-incident-investigation.md).
 * **Modulo 2 - Agent Hijacking:**
-  * [07. Goal Hijacking (ASI01) & Token Mechanics](agentic-ai-security/07-agentic-ai-goal-hijacking-asi01-and-token-mechanics.md) — Vulnerabilità OWASP ASI01, causa radice (*data vs instructions*), i 5 vettori di manipolazione, confronto LLM01 vs ASI01, sequenza lineare dei token nei transformer, ruoli come abitudini probabilistiche e persistenza del goal nell'Agentic Loop.
-  * [08. Zero-Click Attacks & Defense-in-Depth](agentic-ai-security/08-agentic-ai-zero-click-echoleak-and-defense-in-depth.md) — Attacchi Zero-Click negli agenti AI (precedenti FORCEDENTRY e WhatsApp VoIP), caso studio EchoLeak (`CVE-2025-32711`) su Microsoft 365 Copilot, evasione del classificatore XPIA, le 9 mitigazioni OWASP per ASI01 e architettura Defense-in-Depth a 4 livelli.
-* **Moduli 3-5 (In evoluzione):**
-  * *Modulo 3:* Agent Components & Authority (IAM abuse & tool authority).
-  * *Modulo 4:* Agent Runtime & Memory (Memory poisoning & comms bus).
-  * *Modulo 5:* Rogue Agents & Systemic Failure (Containment & cascading response).
+  * **Fase 4 - Goal Hijack & Zero-Click:** [07. Goal Hijacking (ASI01) & Token Mechanics](agentic-ai-security/07-agentic-ai-goal-hijacking-asi01-and-token-mechanics.md) e [08. Zero-Click Attacks & Defense-in-Depth](agentic-ai-security/08-agentic-ai-zero-click-echoleak-and-defense-in-depth.md).
+* **Moduli 3–5 (In evoluzione):** *Agent Components & Authority*, *Agent Runtime & Memory*, *Rogue Agents & Systemic Failure*.
 
-👉 *Consulta il [README di Agentic AI Security](agentic-ai-security/README.md) per l'indice ragionato e la roadmap completa.*
+👉 *Consulta il [README di Agentic AI Security](agentic-ai-security/README.md) per l'indice dettagliato e le mappe concettuali.*
 
 ---
 
