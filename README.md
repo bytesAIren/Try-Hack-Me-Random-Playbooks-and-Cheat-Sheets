@@ -47,8 +47,10 @@ Percorso specialistico focalizzato sull'architettura, sul threat modeling e sull
   * [04. Threat Classification & Prioritization](agentic-ai-security/04-agentic-ai-threat-classification-stride-and-prioritization.md) — Mappatura STRIDE per sistemi autonomi, OWASP Agentic Threats su 7 aree, correlazione OWASP Top 10 (ASI01–ASI10), scenario pratico di manipolazione dei ticket, i 5 fattori di prioritizzazione e template per *Security Finding* azionabili.
   * [05. Observability, Logging & Active Controls](agentic-ai-security/05-agentic-ai-observability-audit-logging-and-active-controls.md) — Il framework "Four Stages, Four Records" (caso Replit), Inspector vs Audit Log immutabili, identità di servizio (`identity=`), controlli attivi a runtime (Guardrail, Checkpoint HITL, Kill Switch out-of-band), baselining, drift detection, regole SIEM e checklist di platform readiness.
   * [06. DFIR Lab & Incident Investigation](agentic-ai-security/06-agentic-ai-dfir-lab-forensics-and-incident-investigation.md) — Walkthrough forense pratico (TryTrainMe), profilazione baseline ordinaria, procedura di triangolazione delle autorizzazioni (caso `S-40122`), investigazione di Shared Memory Poisoning, analisi forense dell'incidente `S-40126` (esfiltrazione `log-agent`, parameter drift, missing records) e Incident Report esecutivo.
-* **Moduli 2-5 (In evoluzione):**
-  * *Modulo 2:* Agent Hijacking (Goal Hijack & deviation).
+* **Modulo 2 - Agent Hijacking:**
+  * [07. Goal Hijacking (ASI01) & Token Mechanics](agentic-ai-security/07-agentic-ai-goal-hijacking-asi01-and-token-mechanics.md) — Vulnerabilità OWASP ASI01, causa radice (*data vs instructions*), i 5 vettori di manipolazione, confronto LLM01 vs ASI01, sequenza lineare dei token nei transformer, ruoli come abitudini probabilistiche e persistenza del goal nell'Agentic Loop.
+  * [08. Zero-Click Attacks & Defense-in-Depth](agentic-ai-security/08-agentic-ai-zero-click-echoleak-and-defense-in-depth.md) — Attacchi Zero-Click negli agenti AI (precedenti FORCEDENTRY e WhatsApp VoIP), caso studio EchoLeak (`CVE-2025-32711`) su Microsoft 365 Copilot, evasione del classificatore XPIA, le 9 mitigazioni OWASP per ASI01 e architettura Defense-in-Depth a 4 livelli.
+* **Moduli 3-5 (In evoluzione):**
   * *Modulo 3:* Agent Components & Authority (IAM abuse & tool authority).
   * *Modulo 4:* Agent Runtime & Memory (Memory poisoning & comms bus).
   * *Modulo 5:* Rogue Agents & Systemic Failure (Containment & cascading response).
