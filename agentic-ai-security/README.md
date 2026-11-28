@@ -103,6 +103,21 @@ Il percorso sulla sicurezza dei sistemi Agentic è strutturato in **5 Moduli log
   * **Le 9 Mitigazioni OWASP per ASI01:** Validazione dell'intento a runtime, intent capsules firmate, blocco dei system prompt, sanitizzazione delle fonti RAG e monitoraggio del goal drift.
   * **Defense-in-Depth Applicata:** Architettura difensiva a quattro strati per intercettare e bloccare attacchi zero-click anche in caso di evasione del classificatore di input.
 
+* [**`09-agentic-ai-delivery-channels-and-rag-pipeline-poisoning.md`**](09-agentic-ai-delivery-channels-and-rag-pipeline-poisoning.md)  
+  *Canali di Consegna degli Attacchi, Architettura della RAG Ingestion Pipeline e Caso Studio Slack AI.*  
+  * **I Cinque Canali di Consegna (ASI01):** Web pages, documents, email, calendar e messaging apps (Teams/Slack); scenari OWASP di riferimento e connessione con ASI02 (Tool Misuse) e ASI07 (Insecure Inter-Agent Communication).
+  * **La RAG Ingestion Pipeline in 5 Fasi:** Source (Document) $\rightarrow$ Parse (Ingested) $\rightarrow$ Split (Chunked) $\rightarrow$ Model (Embedded) $\rightarrow$ Index (Stored in Vector DB); come i payload malevoli ottengono coordinate vettoriali prossime alle query aziendali di routine.
+  * **Caso Studio Slack AI (PromptArmor):** Seeding semantico in canale pubblico con parole chiave "API key", retrieval RAG opportunistico ed esfiltrazione automatica dei token tramite link malevolo.
+  * **La Formula del RAG Poisoning:** Posizionamento semantico + Ricerca vettoriale = Consegna automatica del payload nella *Context Window*.
+
+* [**`10-agentic-ai-direct-inclusion-perplexity-comet-and-goal-lock-drift.md`**](10-agentic-ai-direct-inclusion-perplexity-comet-and-goal-lock-drift.md)  
+  *Meccanismo di Direct Inclusion, Browser Exploits (Perplexity Comet) e Goal-Lock Drift ("Quiet Mode" vs ASI06).*  
+  * **Meccanica della Direct Inclusion:** Assegnazione di target nominativi ed estrazione integrale del contenuto senza passare per filtri semantici o vettoriali.
+  * **Caso Studio Perplexity Comet (Brave Security):** Istruzioni nascoste dietro tag spoiler su Reddit, feature "Summarize webpage", catena autonoma multi-step con bypass DNS trailing dot (`perplexity.ai.`), furto di OTP su Gmail ed esfiltrazione pubblica su Reddit.
+  * **Direct Inclusion vs RAG Poisoning:** Confronto analitico su complessità dell'attaccante, attivazione mirata vs opportunistica e presidio del chokepoint difensivo.
+  * **Il Pattern "Quiet Mode" (Goal-Lock Drift):** Deriva lenta e cumulativa basata su routine programmate (inviti a calendario); elusione dei guardrail mantenendo ogni singola azione all'interno delle policy dichiarate (*low-friction approvals*).
+  * **Distinzione Architetturale ASI01 vs ASI06:** Stessa forma apparente, diversa "idraulica" (*Same shape, different plumbing*): dipendenza da input esterni ricorrenti (ASI01) vs corruzione autonoma della memoria a lungo termine (ASI06).
+
 ---
 
 ### 🔑 MODULO 3: AGENT COMPONENTS & AUTHORITY *(In Lavorazione)*
