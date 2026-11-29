@@ -47,6 +47,7 @@ Percorso specialistico su architettura, threat modeling e difesa per agenti auto
 * **Modulo 2 - Agent Hijacking:**
   * **Fase 4 - Goal Hijack & Zero-Click:** [07. Goal Hijacking (ASI01) & Token Mechanics](agentic-ai-security/07-agentic-ai-goal-hijacking-asi01-and-token-mechanics.md) e [08. Zero-Click Attacks & Defense-in-Depth](agentic-ai-security/08-agentic-ai-zero-click-echoleak-and-defense-in-depth.md).
   * **Fase 5 - Delivery & Goal Drift:** [09. Delivery Channels & RAG Pipeline Poisoning](agentic-ai-security/09-agentic-ai-delivery-channels-and-rag-pipeline-poisoning.md) e [10. Direct Inclusion, Comet & Goal-Lock Drift](agentic-ai-security/10-agentic-ai-direct-inclusion-perplexity-comet-and-goal-lock-drift.md).
+  * **Fase 6 - Mitigazioni ASI01 & Governance:** [11. Goal Hijack Mitigations & Defense Architecture](agentic-ai-security/11-agentic-ai-goal-hijack-mitigations-and-defense-architecture.md).
 * **Moduli 3–5 (In evoluzione):** *Agent Components & Authority*, *Agent Runtime & Memory*, *Rogue Agents & Systemic Failure*.
 
 👉 *Consulta il [README di Agentic AI Security](agentic-ai-security/README.md) per l'indice dettagliato e le mappe concettuali.*

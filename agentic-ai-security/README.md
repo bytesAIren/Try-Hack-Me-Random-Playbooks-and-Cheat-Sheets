@@ -118,6 +118,15 @@ Il percorso sulla sicurezza dei sistemi Agentic è strutturato in **5 Moduli log
   * **Il Pattern "Quiet Mode" (Goal-Lock Drift):** Deriva lenta e cumulativa basata su routine programmate (inviti a calendario); elusione dei guardrail mantenendo ogni singola azione all'interno delle policy dichiarate (*low-friction approvals*).
   * **Distinzione Architetturale ASI01 vs ASI06:** Stessa forma apparente, diversa "idraulica" (*Same shape, different plumbing*): dipendenza da input esterni ricorrenti (ASI01) vs corruzione autonoma della memoria a lungo termine (ASI06).
 
+* [**`11-agentic-ai-goal-hijack-mitigations-and-defense-architecture.md`**](11-agentic-ai-goal-hijack-mitigations-and-defense-architecture.md)  
+  *Architettura Difensiva Stratificata, le 9 Mitigazioni OWASP per ASI01 e Instruction Hierarchy.*  
+  * **Architettura Difensiva a Tre Livelli:** Defense-in-Depth articolata lungo l'intero ciclo di vita: *Pre-Reasoning*, *Scope Locking & Runtime Gating*, e *Detection, Testing & Governance* (approccio *Assume Breach*).
+  * **Livello 1 — Difese Pre-Reasoning (Input):** Principio *Untrusted by Default* e instradamento universale delle salvaguardie LLM01 (#1); tecniche di bonifica delle fonti connesse (#6) tramite CDR (*Content Disarm and Reconstruction*), Prompt-Carrier Detection e Content Filtering.
+  * **Livello 2 — Scope Locking & Runtime Action Gating:** System prompt espliciti e immutabili gestiti con Change Management (#3); adozione delle *Intent Capsules* crittografiche per ciclo ReAct (#5); validazione dinamica dell'intento dell'agente vs obiettivo (#4); applicazione rigorosa di Least Agency e veto umano obbligatorio (HITL) su azioni ad alto impatto o cambi di goal (#2).
+  * **Addestramento Fondamentale (The Instruction Hierarchy):** Ricerca OpenAI sulla gerarchizzazione dei pesi del modello per imporre l'autorità `System` > `User` > `External Data`.
+  * **Livello 3 — Detection, Red-Teaming & Governance:** Monitoraggio continuo del *Goal Drift* con baseline e Goal State Identifier (#7); simulazioni avversarie e verifica empirica delle procedure di *Rollback* (#8); integrazione formale degli agenti nell'Insider Threat Program aziendale (#9).
+  * **Quadro Sinottico Completo:** Matrice riassuntiva di tutte le 9 contromisure OWASP ASI01 con livello, meccanismo e minaccia mitigata.
+
 ---
 
 ### 🔑 MODULO 3: AGENT COMPONENTS & AUTHORITY *(In Lavorazione)*
