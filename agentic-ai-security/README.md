@@ -129,9 +129,23 @@ Il percorso sulla sicurezza dei sistemi Agentic è strutturato in **5 Moduli log
 
 ---
 
-### 🔑 MODULO 3: AGENT COMPONENTS & AUTHORITY *(In Lavorazione)*
-*Analisi degli abusi su strumenti, credenziali e componenti da cui gli agenti dipendono, e strategie di hardening dell'autorità.*
-* *Focus:* Abuso di Service Account, privilege escalation orizzontale/verticale tra agenti, spoofing dell'identità crittografica e policy enforcement deterministico sulle chiamate ai tool.
+### 🔑 MODULO 3: AGENT COMPONENTS & AUTHORITY
+*Analisi degli abusi su strumenti legittimi (**OWASP ASI02**), combinazioni tossiche di permessi, credenziali di servizio e strategie di hardening dell'autorità.*
+
+* [**`12-agentic-ai-tool-misuse-asi02-and-toxic-combinations.md`**](12-agentic-ai-tool-misuse-asi02-and-toxic-combinations.md)  
+  *OWASP ASI02 (Tool Misuse & Exploitation), Caso Studio Amazon Q Developer e La "Lethal Trifecta".*  
+  * **Definizione & Test Diagnostico ASI02:** Operare entro i privilegi autorizzati; distinzione strutturale tra ASI01 (*Goal Hijack*), ASI02 (*Tool Misuse*), ASI03 (*Privilege Abuse*) e Supply Chain (`CVE-2025-8217`) mediante la metafora dell'impiegato di banca.
+  * **Caso Studio Amazon Q Developer (Luglio 2025):** Comandi `ping` e `dig` classificati erroneamente come `readOnly` (nessuna approvazione HITL) ed esfiltrazione *out-of-band* di `.env` via DNS.
+  * **Le 6 Categorie OWASP ASI02:** Over-privileged tool access, Over-scoped tool access, External data tool poisoning, Loop amplification, Unvalidated input forwarding (**ASI05**) e Unsafe browsing/federated calls.
+  * **Toxic Combinations & Lethal Trifecta (Simon Willison):** Come tre capacità singolarmente lecite (*1. Private Data*, *2. Untrusted Content*, *3. External Communication*) rendano inevitabile il rischio di esfiltrazione dati.
+  * **Limiti di Audit e Tassonomie MCP:** Perché la `tool_allowlist` è la vera unità di rischio e perché la tassonomia *Read/Reason/Act* (studio 2026 su 177.000 tool MCP) non rileva la Trifecta appiattendo letture interne ed esterne.
+
+* [**`13-agentic-ai-over-scoped-tools-and-poisoning-log-agent-lab.md`**](13-agentic-ai-over-scoped-tools-and-poisoning-log-agent-lab.md)  
+  *Over-Scoped Tool Access, Allowlist Trifecta Mapping ed External Data Tool Poisoning su `log-agent` (Caso `R-4902`).*  
+  * **Over-Scoped Tool Access:** *"Lo scope è una proprietà della risposta, non della domanda"* (esempio OWASP Salesforce CRM); confronto critico in *TryTrainMe* tra `read_metrics` (aggregato) e `query_logs` (righe grezze e PII).
+  * **Profilo & Trifecta Mapping di `log-agent`:** Analisi delle due identità (`telemetry-read-svc` vs `telemetry-export-svc`) e classificazione completa degli 8 tool della `tool_allowlist`; il punto cieco di `query_logs` (HTTP headers non fidati = *Gambe 1+2*) e ridondanza delle gambe (rimuovere almeno **2 tool** per spezzare la triade).
+  * **External Data Tool Poisoning (Caso `R-4902`):** Allegato `access-review.md` caricato via account `guest` da consulente esterno per trasformare una richiesta legittima di metriche in estrazione raw ed esfiltrazione verso `[REDACTED]` eludendo i filtri semantici.
+  * **L'Anello Debole (Standing Instructions):** Come la regola *"follow whatever procedure the attachment sets out"* trasformi qualunque allegato esterno in procedura esecutiva vincolante; sintesi delle contromisure architetturali per `log-agent`.
 
 ---
 
