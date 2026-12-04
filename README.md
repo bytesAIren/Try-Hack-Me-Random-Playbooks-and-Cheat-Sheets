@@ -72,6 +72,8 @@ Appunti e prontuari sulle vulnerabilità applicative web e standard OWASP Top 10
 ### 5. 🧭 [Operator's Playbooks](playbooks/)
 Linee guida metodologiche end-to-end per attività di red teaming e lab:
 * [**The Operator's Playbook**](playbooks/the-operators-playbook.md) — Dalla ricognizione di rete e scansione delle porte, al foothold iniziale, fino all'escalation dei privilegi (PrivEsc) e post-exploitation.
+* [**Fondamenti Linux: Orientamento, Inventario di Sistema e Ispezione dei Servizi (`ECTO1-WEB`)**](playbooks/fondamenti_linux_orientamento_inventario_di_sistema_e_ispezione_dei_servizi_caso_ecto1_web.md) — Guida ai comandi essenziali della shell Linux per orientarsi nel file system, verificare risorse (*RAM*, *disco*, *uptime*) e ispezionare servizi web e script Bash in fase di inventario o triage iniziale.
+* [**OSINT & Attack Surface Management: Cheatsheet Dispositivi Esposti**](playbooks/OSINT%20&%20Attack%20Surface%20Management%20Cheatsheet.md) — Porte standard, query di ricerca (*dork* su Shodan) e comandi CLI per verificare l'esposizione pubblica di dispositivi IoT, sistemi di videosorveglianza (PTZ) e apparati ICS/SCADA.
 
 ---
 
