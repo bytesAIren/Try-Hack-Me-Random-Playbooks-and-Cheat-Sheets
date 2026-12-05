@@ -147,6 +147,21 @@ Il percorso sulla sicurezza dei sistemi Agentic è strutturato in **5 Moduli log
   * **External Data Tool Poisoning (Caso `R-4902`):** Allegato `access-review.md` caricato via account `guest` da consulente esterno per trasformare una richiesta legittima di metriche in estrazione raw ed esfiltrazione verso `[REDACTED]` eludendo i filtri semantici.
   * **L'Anello Debole (Standing Instructions):** Come la regola *"follow whatever procedure the attachment sets out"* trasformi qualunque allegato esterno in procedura esecutiva vincolante; sintesi delle contromisure architetturali per `log-agent`.
 
+* [**`14-agentic-ai-identity-abuse-asi03-and-nhi-governance.md`**](14-agentic-ai-identity-abuse-asi03-and-nhi-governance.md)  
+  *OWASP ASI03 (Agent Identity & Privilege Abuse), Fallimento del Least Privilege Tradizionale, `execute_as`, Identity Sprawl & OWASP NHI Top 10.*  
+  * **Agente vs. Identità:** Distinzione netta tra chi decide (`access-agent`, **ASI02**) e la credenziale che autentica l'azione (`access-admin-svc`, **ASI03**); perché i sistemi downstream vedono solo l'identità applicando le proprie regole.
+  * **Limiti del Least Privilege Classico:** Le 3 dimensioni di rottura negli agenti autonomi (*Durata* in burst di secondi vs mesi; *Attribuzione* disaccoppiata per singola chiamata; *Richiesta* assente nel modello che consuma tutto ciò che trova in configurazione).
+  * **NHI & Escalation Statica (`execute_as`):** Analisi di `check_role` configurato staticamente con `execute_as=access-admin-svc` anziché `access-read-svc` e mancata validazione runtime rispetto al chiamante.
+  * **Identity Sprawl & OWASP NHI Top 10 (2025):** Disallineamento tra inventario e realtà operativa; mappatura di **`NHI1`** (*Improper Offboarding*), **`NHI5`** (*Overprivileged NHI*, ponte ASI02 $\leftrightarrow$ ASI03), **`NHI7`** (*Long-Lived Secrets*), **`NHI9`** (*NHI Reuse*) e **`NHI10`** (*Human Use of NHI*).
+
+* [**`15-agentic-ai-privilege-escalation-vectors-and-salesloft-case.md`**](15-agentic-ai-privilege-escalation-vectors-and-salesloft-case.md)  
+  *I Tre Vettori Silenziosi di Superamento dello Scope (Inheritance, Caching, A2A Trust), Caso Studio Salesloft Drift (`UNC6395`) & Hardening ASI03.*  
+  * **Vettore 1 — Credenziali Ereditate (*Inherited Credentials*):** Propagazione implicita del contesto chiamante attraverso sub-agenti e fragilità della segregazione dell'orchestrator.
+  * **Vettore 2 — Credenziali in Cache (*Cached Credentials* — Sessione `S-40702`):** Analisi forense dell'elevazione temporanea `R-4931` (`ttl=900`s alle `11:41:03`), mancata scadenza/revoca e riutilizzo silenzioso oltre 2 ore dopo (`13:58:45` su `t.okafor`) per perdita del context binding sul task.
+  * **Vettore 3 — Fiducia Incontrollata A2A (*Sessione `S-40663`*):** Perdita dei metadati di provenienza dei privilegi nelle code (`queue.post`/`queue.read`) e confine di fiducia non difeso; distinzione formale tra **ASI07** (autenticità mittente), **ASI03** (autorizzazione privilegio) e **ASI02** (*Lethal Trifecta*).
+  * **Caso Studio Reale: Salesloft Drift & `UNC6395` (Agosto 2025):** Timeline dell'advisory Google Threat Intelligence Group, fallimento della MFA su token *Standing*, *Broad* e *Non-Attributable* (correlati a `NHI7`, `NHI5`, `NHI9/10`), e confine analitico tra **ASI04** (furto iniziale via supply chain) e **ASI03** (portata delle esfiltrazioni).
+  * **Hardening Architetturale ASI03:** Derivazione dinamica di `execute_as`, *Token Exchange* (RFC 8693) con *Permission Attenuation*, cache bound al `(agent_id, task_id, scope)` con revoca loggata, provenienza crittografica A2A (SPIFFE/JWT) e riconciliazione continua NHI.
+
 ---
 
 ### 🧠 MODULO 4: AGENT RUNTIME & MEMORY *(In Lavorazione)*

@@ -50,6 +50,7 @@ Percorso specialistico su architettura, threat modeling e difesa per agenti auto
   * **Fase 6 - Mitigazioni ASI01 & Governance:** [11. Goal Hijack Mitigations & Defense Architecture](agentic-ai-security/11-agentic-ai-goal-hijack-mitigations-and-defense-architecture.md).
 * **Modulo 3 - Agent Components & Authority:**
   * **Fase 7 - Tool Misuse (ASI02) & Trifecta:** [12. Tool Misuse, Amazon Q & Lethal Trifecta](agentic-ai-security/12-agentic-ai-tool-misuse-asi02-and-toxic-combinations.md) e [13. Over-Scoped Tools & Poisoning (`log-agent`)](agentic-ai-security/13-agentic-ai-over-scoped-tools-and-poisoning-log-agent-lab.md).
+  * **Fase 8 - Identity Abuse (ASI03) & NHI Governance:** [14. Identity Abuse (ASI03) & NHI Governance](agentic-ai-security/14-agentic-ai-identity-abuse-asi03-and-nhi-governance.md) e [15. Escalation Vectors, Salesloft & Hardening](agentic-ai-security/15-agentic-ai-privilege-escalation-vectors-and-salesloft-case.md).
 * **Moduli 4–5 (In evoluzione):** *Agent Runtime & Memory*, *Rogue Agents & Systemic Failure*.
 
 👉 *Consulta il [README di Agentic AI Security](agentic-ai-security/README.md) per l'indice dettagliato e le mappe concettuali.*
