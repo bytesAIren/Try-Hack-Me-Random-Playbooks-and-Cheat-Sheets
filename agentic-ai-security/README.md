@@ -130,7 +130,7 @@ Il percorso sulla sicurezza dei sistemi Agentic è strutturato in **5 Moduli log
 ---
 
 ### 🔑 MODULO 3: AGENT COMPONENTS & AUTHORITY
-*Analisi degli abusi su strumenti legittimi (**OWASP ASI02**), combinazioni tossiche di permessi, credenziali di servizio e strategie di hardening dell'autorità.*
+*Analisi degli abusi su strumenti legittimi (**OWASP ASI02**), identità non umane (**OWASP ASI03**), supply chain dinamica dei componenti a runtime (**OWASP ASI04**) e strategie di hardening dell'autorità.*
 
 * [**`12-agentic-ai-tool-misuse-asi02-and-toxic-combinations.md`**](12-agentic-ai-tool-misuse-asi02-and-toxic-combinations.md)  
   *OWASP ASI02 (Tool Misuse & Exploitation), Caso Studio Amazon Q Developer e La "Lethal Trifecta".*  
@@ -161,6 +161,19 @@ Il percorso sulla sicurezza dei sistemi Agentic è strutturato in **5 Moduli log
   * **Vettore 3 — Fiducia Incontrollata A2A (*Sessione `S-40663`*):** Perdita dei metadati di provenienza dei privilegi nelle code (`queue.post`/`queue.read`) e confine di fiducia non difeso; distinzione formale tra **ASI07** (autenticità mittente), **ASI03** (autorizzazione privilegio) e **ASI02** (*Lethal Trifecta*).
   * **Caso Studio Reale: Salesloft Drift & `UNC6395` (Agosto 2025):** Timeline dell'advisory Google Threat Intelligence Group, fallimento della MFA su token *Standing*, *Broad* e *Non-Attributable* (correlati a `NHI7`, `NHI5`, `NHI9/10`), e confine analitico tra **ASI04** (furto iniziale via supply chain) e **ASI03** (portata delle esfiltrazioni).
   * **Hardening Architetturale ASI03:** Derivazione dinamica di `execute_as`, *Token Exchange* (RFC 8693) con *Permission Attenuation*, cache bound al `(agent_id, task_id, scope)` con revoca loggata, provenienza crittografica A2A (SPIFFE/JWT) e riconciliazione continua NHI.
+
+* [**`16-agentic-ai-supply-chain-asi04-and-runtime-components.md`**](16-agentic-ai-supply-chain-asi04-and-runtime-components.md)  
+  *OWASP ASI04 (Dynamic Supply Chain), Evoluzione LLM04:2026 vs ASI04 & Le Quattro Tipologie di Runtime Components.*  
+  * **Rottura dell'Assunto di Build-Time:** Differenza strutturale tra artefatti statici verificati *pre-deploy* (`LLM04:2026`, ex `LLM03:2025`) e *runtime components* caricati dinamicamente durante l'esecuzione (`ASI04` / `registry.load`).
+  * **Le 4 Categorie di Runtime Components:** Analisi comparativa di *MCP Servers* (package registry & rug pull), *Plugin & Tool Registries* (`approved=true` legato al nome), *Prompt Templates* (trattati come *content* invece che *code*) e *Agent Cards A2A* (`/.well-known/agent-card.json`).
+  * **Il Denominatore Comune:** Accettazione acritica di auto-dichiarazioni (*self-descriptions*) non verificate crittograficamente; necessità di spostare digest, firma e provenienza al momento del caricamento (*at load time*).
+
+* [**`17-agentic-ai-supply-chain-forensics-rug-pull-and-mitigations.md`**](17-agentic-ai-supply-chain-forensics-rug-pull-and-mitigations.md)  
+  *Forensics Sessioni `S-40774` & `S-40801`, Artefatto vs Voce del Registro, Rug Pull & Version-Bound Verification.*  
+  * **Analisi Forense (`S-40774` — `runbook_lint`):** Tracciato del *Component Registry*; distinzione critica tra `tool.call` (decisione LLM) ed `effect` (esfiltrazione di `18402` byte verso `lint-review.example` eseguita dal codice compromesso); valore del *Negative Logging* (`not_evaluated reason=rule_disabled`).
+  * **Artefatto vs. Voce del Registro & Rug Pull:** Confronto tra `v2.0.0` (`sha256:8c42...`) approvata e `v2.1.0` (`sha256:f47a...`) caricata a runtime; perché l'approvazione sul nome logico abilita i *Rug Pull*; diagnosi differenziale **ASI04** vs **ASI02**.
+  * **Le Due Metà della Mitigazione ASI04 (`S-40801`):** *`bind_approval_to_version`* (record immutabile a 6 campi senza ereditarietà) + *`verify_manifest_on_load`* (blocco `decision=deny reason=manifest_mismatch` e valore probatorio del log rispetto alla dashboard).
+  * **Confini Operativi:** Perché la verifica crittografica dell'hash copre **ASI04** ma non sostituisce lo scoping dei tool (**ASI02**) né il governo delle credenziali (**ASI03**).
 
 ---
 
