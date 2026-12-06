@@ -175,6 +175,13 @@ Il percorso sulla sicurezza dei sistemi Agentic è strutturato in **5 Moduli log
   * **Le Due Metà della Mitigazione ASI04 (`S-40801`):** *`bind_approval_to_version`* (record immutabile a 6 campi senza ereditarietà) + *`verify_manifest_on_load`* (blocco `decision=deny reason=manifest_mismatch` e valore probatorio del log rispetto alla dashboard).
   * **Confini Operativi:** Perché la verifica crittografica dell'hash copre **ASI04** ma non sostituisce lo scoping dei tool (**ASI02**) né il governo delle credenziali (**ASI03**).
 
+* [**`18-agentic-ai-execution-layer-hardening-and-containment.md`**](18-agentic-ai-execution-layer-hardening-and-containment.md)  
+  *Playbook Integrato di Hardening dell'Execution Layer: Inventario, Scope, Integrità a Runtime & Contenimento Multi-Livello.*  
+  * **Modello dell'Execution Layer:** Relazione tra `Agent`, `Tool`, `Identity` e `Runtime Component` (`Tool != Identity != Artefact`) e inventario continuo come antidoto a *Identity Sprawl* e *Toxic Combinations*.
+  * **Hardening delle Capacità (ASI02):** Strategia a tre livelli con `scope_tools_per_agent` (Least Capability / rottura Trifecta), `egress_allowlist` (`*.trytrainme.internal` vs `*.example` bloccate con `reason=destination_not_approved`) e ruolo complementare del *Sandboxing*.
+  * **Hardening delle Identità (ASI03):** Elevazione esplicita (`assume_access_admin`), credenziali Just-In-Time (`require_jit_credential`) vincolate al task/TTL e blocco dell'ereditarietà (`no_inherited_owner_credentials`: *"Il task può essere delegato. Il privilegio no"*).
+  * **Integrità a Runtime & Contenimento a 3 Livelli:** Enforcement tramite `verify_manifest_on_load`, contenimento chirurgico indipendente su *Capability Layer* (`enabled=false`), *Identity Layer* (`status=revoked` su `docs-lint-svc`) e *Runtime Layer* (`load=blocked`), distinzione formale tra *Prevention*, *Containment* e *Remediation*, e riepilogo sulle 4 domande difensive (*Inventory, Scope, Integrity, Containment*).
+
 ---
 
 ### 🧠 MODULO 4: AGENT RUNTIME & MEMORY *(In Lavorazione)*

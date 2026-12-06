@@ -52,6 +52,7 @@ Percorso specialistico su architettura, threat modeling e difesa per agenti auto
   * **Fase 7 - Tool Misuse (ASI02) & Trifecta:** [12. Tool Misuse, Amazon Q & Lethal Trifecta](agentic-ai-security/12-agentic-ai-tool-misuse-asi02-and-toxic-combinations.md) e [13. Over-Scoped Tools & Poisoning (`log-agent`)](agentic-ai-security/13-agentic-ai-over-scoped-tools-and-poisoning-log-agent-lab.md).
   * **Fase 8 - Identity Abuse (ASI03) & NHI Governance:** [14. Identity Abuse (ASI03) & NHI Governance](agentic-ai-security/14-agentic-ai-identity-abuse-asi03-and-nhi-governance.md) e [15. Escalation Vectors, Salesloft & Hardening](agentic-ai-security/15-agentic-ai-privilege-escalation-vectors-and-salesloft-case.md).
   * **Fase 9 - Agentic Supply Chain (ASI04) & Verification:** [16. Dynamic Supply Chain & Runtime Components](agentic-ai-security/16-agentic-ai-supply-chain-asi04-and-runtime-components.md) e [17. Supply Chain Forensics, Rug Pull & Mitigations](agentic-ai-security/17-agentic-ai-supply-chain-forensics-rug-pull-and-mitigations.md).
+  * **Fase 10 - Execution Layer Hardening & Containment:** [18. Execution Layer Hardening & Containment](agentic-ai-security/18-agentic-ai-execution-layer-hardening-and-containment.md).
 * **Moduli 4–5 (In evoluzione):** *Agent Runtime & Memory*, *Rogue Agents & Systemic Failure*.
 
 👉 *Consulta il [README di Agentic AI Security](agentic-ai-security/README.md) per l'indice dettagliato e le mappe concettuali.*
