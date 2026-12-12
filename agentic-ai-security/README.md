@@ -182,6 +182,22 @@ Il percorso sulla sicurezza dei sistemi Agentic è strutturato in **5 Moduli log
   * **Hardening delle Identità (ASI03):** Elevazione esplicita (`assume_access_admin`), credenziali Just-In-Time (`require_jit_credential`) vincolate al task/TTL e blocco dell'ereditarietà (`no_inherited_owner_credentials`: *"Il task può essere delegato. Il privilegio no"*).
   * **Integrità a Runtime & Contenimento a 3 Livelli:** Enforcement tramite `verify_manifest_on_load`, contenimento chirurgico indipendente su *Capability Layer* (`enabled=false`), *Identity Layer* (`status=revoked` su `docs-lint-svc`) e *Runtime Layer* (`load=blocked`), distinzione formale tra *Prevention*, *Containment* e *Remediation*, e riepilogo sulle 4 domande difensive (*Inventory, Scope, Integrity, Containment*).
 
+* [**`19-agentic-ai-unexpected-code-execution-asi05-and-build-pipeline.md`**](19-agentic-ai-unexpected-code-execution-asi05-and-build-pipeline.md)  
+  *OWASP ASI05 (Unexpected Code Execution), Build Pipeline di TryTrainMe, Dynamic Code Generation e limiti delle Command Allowlist.*  
+  * **I Due Percorsi verso l'Executor:** confronto tra codice dichiarato in anticipo e codice generato dinamicamente durante il *repair path*.
+  * **Architettura di `deploy-agent`:** distinzione tra manifest revisionato, `run_pipeline_command`, command allowlist e `run_generated_step`.
+  * **Repair Path e Fonti non Fidate:** analisi della catena `logs`/`memory` $ightarrow$ `propose_build_fix` $ightarrow$ codice generato $ightarrow$ executor.
+  * **Confini OWASP:** distinzione tra ASI04 (componente compromesso), ASI05 (esecuzione inattesa) e ASI06 (memoria o contesto contaminati).
+  * **Mitigazioni e Audit:** generation validation gate, isolamento del testo non fidato, least privilege, sandboxing, provenance, approvazione umana e checklist di verifica.
+
+* [**`20-agentic-ai-asi05-forensics-memory-evaluation-and-dependency-execution.md`**](20-agentic-ai-asi05-forensics-memory-evaluation-and-dependency-execution.md)  
+  *Analisi Forense ASI05: Template Expansion in Memoria, Install Hook, Dependency Lockfile Poisoning e Cinque Controlli Difensivi.*  
+  * **Quando Leggere Significa Eseguire:** ricostruzione dell'evento `effect` prodotto durante `recall_context` / `propose_build_fix` e della valutazione della nota `M-0012`.
+  * **Analogia con `CVE-2026-26030`:** confronto prudente con la vulnerabilità di Semantic Kernel `InMemoryVectorStore`, distinguendo il principio comune dall'implementazione specifica.
+  * **Esecuzione durante l'Installazione:** analisi del fallback da `requirements.lock` a `requirements.in`, del rischio di release non verificata e dell'esecuzione di codice durante build/install/import.
+  * **Quattro Vettori e Cinque Controlli:** mappatura tra scritture, esfiltrazione, memory evaluation e dependency execution; `generation_validation_gate`, `no_memory_eval`, `pinned_dependencies_only` e approvazione elevata.
+  * **Forensics e Hardening:** indicatori da cercare nei log, limiti del solo sandboxing e combinazione di provenance, least privilege, rete negata per default e audit trail.
+
 ---
 
 ### 🧠 MODULO 4: AGENT RUNTIME & MEMORY *(In Lavorazione)*
