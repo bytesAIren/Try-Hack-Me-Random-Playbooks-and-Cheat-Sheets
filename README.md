@@ -54,9 +54,7 @@ Percorso specialistico su architettura, threat modeling e difesa per agenti auto
   * **Fase 9 - Agentic Supply Chain (ASI04) & Verification:** [16. Dynamic Supply Chain & Runtime Components](agentic-ai-security/16-agentic-ai-supply-chain-asi04-and-runtime-components.md) e [17. Supply Chain Forensics, Rug Pull & Mitigations](agentic-ai-security/17-agentic-ai-supply-chain-forensics-rug-pull-and-mitigations.md).
   * **Fase 10 - Execution Layer Hardening & Containment:** [18. Execution Layer Hardening & Containment](agentic-ai-security/18-agentic-ai-execution-layer-hardening-and-containment.md).
   * **Fase 11 - Unexpected Code Execution (ASI05):** [19. Unexpected Code Execution & Build Pipeline](agentic-ai-security/19-agentic-ai-unexpected-code-execution-asi05-and-build-pipeline.md) e [20. ASI05 Forensics, Memory Evaluation & Dependency Execution](agentic-ai-security/20-agentic-ai-asi05-forensics-memory-evaluation-and-dependency-execution.md).
-    * **Temi principali:** differenza tra codice dichiarato e codice generato a runtime, limiti delle command allowlist statiche, repair path di `deploy-agent`, contaminazione di log e memoria, template expansion, esecuzione durante l'installazione di dipendenze e analogia con `CVE-2026-26030`.
-    * **Controlli difensivi:** generation validation gate, isolamento del testo non fidato, divieto di memory evaluation, dipendenze pinnate, sandboxing, least privilege, provenance e approvazione umana per gli effetti elevati.
-* **Moduli 4–5 (In evoluzione):** *Agent Runtime & Memory*, *Rogue Agents & Systemic Failure*.
+  * **Moduli 4–5 (In evoluzione):** *Agent Runtime & Memory*, *Rogue Agents & Systemic Failure*.
 
 👉 *Consulta il [README di Agentic AI Security](agentic-ai-security/README.md) per l'indice dettagliato e le mappe concettuali.*
 
