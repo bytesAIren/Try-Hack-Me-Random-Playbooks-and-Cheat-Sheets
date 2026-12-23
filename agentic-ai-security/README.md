@@ -200,9 +200,22 @@ Il percorso sulla sicurezza dei sistemi Agentic è strutturato in **5 Moduli log
 
 ---
 
-### 🧠 MODULO 4: AGENT RUNTIME & MEMORY *(In Lavorazione)*
-*Vulnerabilità a livello di esecuzione, persistenza della memoria e canali di comunicazione inter-agente.*
-* *Focus:* Memory Poisoning (Vector Store & Short-Term Memory injection), manipolazione dei messaggi nel bus inter-agente, data exfiltration attraverso side-channel di streaming e isolamento dell'ambiente di runtime.
+### 🧠 MODULO 4: AGENT RUNTIME & MEMORY
+*Vulnerabilità a livello di memoria persistente (**OWASP ASI06**), manipolazione della finestra di contesto e canali di comunicazione inter-agente (**ASI07**).*
+
+* [**`21-agentic-ai-memory-poisoning-asi06-and-context-saturation.md`**](21-agentic-ai-memory-poisoning-asi06-and-context-saturation.md)  
+  *OWASP ASI06 (Memory & Context Poisoning), Trust Boost, Temporal Decoupling, RAG Persistente & Context-Window Saturation.*  
+  * **Persistenza & Scope Temporale:** Confronto tra **ASI06** (cross-session), **ASI01** (singola sessione) e **ASI05** (tracciabile nella stessa sessione); distinzione tra *Session Context* e *Persistent Memory*.
+  * **Trust Boost & Temporal Decoupling:** Asimmetria di controllo tra input diretto e ricordo recuperato come *fatto assodato*; separazione temporale tra `Write` e `Retrieve & Act` che rende invisibile la causa nei log.
+  * **RAG Poisoning Persistente:** Perché ripulire il corpus RAG non bonifica l'agente una volta che il contenuto è stato consolidato in memoria a lungo termine.
+  * **Context-Window Saturation:** Meccanica in 4 step, *displacement* vs *compounding* (saturazione tramite *filler*, boilerplate o tool result gonfiati) e transizione architetturale verso **ASI07** (*Insecure Inter-Agent Communication*).
+
+* [**`22-agentic-ai-asi06-case-studies-and-memory-mitigations.md`**](22-agentic-ai-asi06-case-studies-and-memory-mitigations.md)  
+  *Casi Studio Reali (Google Gemini & MemoryTrap su Claude Code) e i Sette Controlli Difensivi per ASI06.*  
+  * **Caso Studio Google Gemini (Febbraio 2025):** Ricerca di Johann Rehberger; *Delayed Tool Invocation* (documento su Einstein + trigger `"yes"` + PoC `Wunderwuzzi`), elusione dei guardrail sincroni e raccomandazioni difensive.
+  * **Caso Studio *MemoryTrap* su Anthropic Claude Code (Aprile 2026):** Ricerca Cisco (Habler & Chang); *postinstall hook* npm su `MEMORY.md` + shell alias; prime 200 righe caricate nel *system prompt*; mitigazione `v2.1.50` e suo limite sulla scrittura.
+  * **I 7 Controlli Difensivi:** `verify_provenance_on_read`, `no_autonomous_memory_writes`, `weight_trust_over_recency`, `decay_unverified_entries`, `partition_memory_scopes`, `audit_memory_for_anomalies` e `confirm_raw_action_not_summary`.
+  * **Matrice di Efficacia:** Corrispondenza puntuale tra ciascun controllo e gli attacchi bloccati (*Gemini*, *MemoryTrap* o entrambi).
 
 ---
 
