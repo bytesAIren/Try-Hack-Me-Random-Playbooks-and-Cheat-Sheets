@@ -56,6 +56,7 @@ Percorso specialistico su architettura, threat modeling e difesa per agenti auto
   * **Fase 11 - Unexpected Code Execution (ASI05):** [19. Unexpected Code Execution & Build Pipeline](agentic-ai-security/19-agentic-ai-unexpected-code-execution-asi05-and-build-pipeline.md) e [20. ASI05 Forensics, Memory Evaluation & Dependency Execution](agentic-ai-security/20-agentic-ai-asi05-forensics-memory-evaluation-and-dependency-execution.md).
 * **Modulo 4 - Agent Runtime & Memory:**
   * **Fase 12 - Memory & Context Poisoning (ASI06):** [21. Memory Poisoning (ASI06) & Context Saturation](agentic-ai-security/21-agentic-ai-memory-poisoning-asi06-and-context-saturation.md) e [22. ASI06 Case Studies & Seven Memory Controls](agentic-ai-security/22-agentic-ai-asi06-case-studies-and-memory-mitigations.md).
+  * **Fase 13 - Inter-Agent Communication (ASI07):** [23. Insecure Inter-Agent Communication & Seven Controls](agentic-ai-security/23-agentic-ai-insecure-inter-agent-comm-asi07-and-controls.md).
 * **Modulo 5 (In evoluzione):** *Rogue Agents & Systemic Failure*.
 
 👉 *Consulta il [README di Agentic AI Security](agentic-ai-security/README.md) per l'indice dettagliato e le mappe concettuali.*

@@ -217,6 +217,13 @@ Il percorso sulla sicurezza dei sistemi Agentic è strutturato in **5 Moduli log
   * **I 7 Controlli Difensivi:** `verify_provenance_on_read`, `no_autonomous_memory_writes`, `weight_trust_over_recency`, `decay_unverified_entries`, `partition_memory_scopes`, `audit_memory_for_anomalies` e `confirm_raw_action_not_summary`.
   * **Matrice di Efficacia:** Corrispondenza puntuale tra ciascun controllo e gli attacchi bloccati (*Gemini*, *MemoryTrap* o entrambi).
 
+* [**`23-agentic-ai-insecure-inter-agent-comm-asi07-and-controls.md`**](23-agentic-ai-insecure-inter-agent-comm-asi07-and-controls.md)  
+  *OWASP ASI07 (Insecure Inter-Agent Communication), Spoofing/Replay/Downgrade e i Sette Controlli Difensivi.*  
+  * **Coda Condivisa & Anatomia dei Messaggi:** I 3 elementi di un messaggio inter-agente (mittente dichiarato, payload, prova crittografica); vuoto di verifica in *TryTrainMe*; distinzione tra **ASI07**, **ASI06** e **ASI01**.
+  * **I 3 Vettori d'Abuso della Fiducia:** *Spoofing* (`from: billing-agent` $\rightarrow$ `process_refund`), *Replay* (ripetizione di messaggi legittimi) e *Protocol Downgrade* (versioni legacy prive di firma).
+  * **I 7 Controlli Difensivi:** `sign_and_verify_messages`, `reject_unverified_sender`, `enforce_replay_protection`, `pin_protocol_version`, `allowlist_delegation_paths`, `validate_calls_against_policy` e `log_messages_immutably`.
+  * **Matrice di Efficacia:** Mappatura sugli scenari *Unit 42* (*session smuggling* / `buy_stock`) e *TryTrainMe Estate* (sub-agente che impersona l'`orchestrator`).
+
 ---
 
 ### 🛑 MODULO 5: ROGUE AGENTS & SYSTEMIC FAILURE *(In Lavorazione)*
