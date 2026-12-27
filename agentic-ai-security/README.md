@@ -226,9 +226,22 @@ Il percorso sulla sicurezza dei sistemi Agentic è strutturato in **5 Moduli log
 
 ---
 
-### 🛑 MODULO 5: ROGUE AGENTS & SYSTEMIC FAILURE *(In Lavorazione)*
-*Propagazione ed escalation dei fallimenti sistemici negli ecosistemi agentici e meccanismi di contenimento e risposta.*
-* *Focus:* Cicli infiniti di chiamata con esaurimento risorse (Denial of Wallet), cascading failure tra swarm di agenti, kill switch deterministici, circuit breakers e containment playbook per incident response.
+### 🛑 MODULO 5: ROGUE AGENTS & SYSTEMIC FAILURE
+*Propagazione ed escalation dei fallimenti sistemici (**OWASP ASI08**), analisi forense del blast radius e controlli di contenimento (**Circuit Breaker**, **Segmentation**, **Kill Switch**).*
+
+* [**`24-agentic-ai-cascading-failures-asi08-and-nx-s1ngularity.md`**](24-agentic-ai-cascading-failures-asi08-and-nx-s1ngularity.md)  
+  *OWASP ASI08 (Cascading Failures), Boundary Rule, I Quattro Amplificatori & Caso Reale Nx / s1ngularity (`CVE-2025-10894`).*  
+  * **Scenario `REL-2291` & *Boundary Rule*:** Propagazione multi-hop oltre **ASI07**; test decisionale ufficiale OWASP (pag. 30) per separare l'origine (**ASI04**, **ASI06**, **ASI07**) dalla cascata (**ASI08**).
+  * ***Positive Feedback* & *Edges vs. Nodes*:** Definizione dal *Google SRE Book*, analogia del *rumour* e perché valutare i singoli nodi non rileva le connessioni non verificate.
+  * **I Quattro Amplificatori:** *Fan-out*, *Privilege climb*, *Trust laundering* (*planner-executor coupling*) e *Feedback*; nota su *Rules File Backdoor* (Pillar Security, Marzo 2025).
+  * **Caso Reale Nx / *s1ngularity* (`CVE-2025-10894`, Agosto 2025):** `GHSA-cxm3-wv7p-598c` (`CVSS 9.6`), `pull_request_target` $\rightarrow$ `npm` $\rightarrow$ reclutamento agenti AI CLI (`claude`, `gemini`, `q`); *blast radius* (>1.700 utenti, >6.700 repo su >480 account) e analisi Wiz sull'affidabilità dei guardrail.
+
+* [**`25-agentic-ai-cascade-forensics-and-containment-cheat-sheet.md`**](25-agentic-ai-cascade-forensics-and-containment-cheat-sheet.md)  
+  *Cheat Sheet Operativo: Forensics delle Tracce, Blast Radius, Sintomi OWASP & Controlli di Contenimento.*  
+  * **Analisi a Cascata & Hygiene:** Pinning a **commit SHA** lungo tutta la catena e verifica di *data lineage* (`status=verified`).
+  * **Lettura Forense & *Action Rule*:** Eventi chiave (`tool.call`, `tool.result`, `guardrail`, `queue.post`, `effect`) e calcolo del *realised blast radius* (solo agenti distinti che agiscono).
+  * **4 Sintomi Osservabili (collegati agli amplificatori):** *Rapid fan-out*, *Cross-domain spread*, *Oscillating retries / feedback loops* e *Queue storm*.
+  * **Matrice dei Controlli & *Circuit Breaker*:** Confronto tra *Guardrail*, *Checkpoint*, *Segmentation/Allowlist*, *Circuit Breaker* (diagramma a 3 stati `Closed` $\leftrightarrow$ `Open` $\leftrightarrow$ `Half-open`) e *Kill Switch*; checklist operativa di *Cascade Review*.
 
 ---
 
