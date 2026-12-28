@@ -227,7 +227,7 @@ Il percorso sulla sicurezza dei sistemi Agentic è strutturato in **5 Moduli log
 ---
 
 ### 🛑 MODULO 5: ROGUE AGENTS & SYSTEMIC FAILURE
-*Propagazione ed escalation dei fallimenti sistemici (**OWASP ASI08**), analisi forense del blast radius e controlli di contenimento (**Circuit Breaker**, **Segmentation**, **Kill Switch**).*
+*Propagazione ed escalation dei fallimenti sistemici (**OWASP ASI08**), sfruttamento della fiducia umano-agente (**OWASP ASI09**), analisi forense del blast radius e controlli di contenimento (**Circuit Breaker**, **Approval Surface Hardening**, **Kill Switch**).*
 
 * [**`24-agentic-ai-cascading-failures-asi08-and-nx-s1ngularity.md`**](24-agentic-ai-cascading-failures-asi08-and-nx-s1ngularity.md)  
   *OWASP ASI08 (Cascading Failures), Boundary Rule, I Quattro Amplificatori & Caso Reale Nx / s1ngularity (`CVE-2025-10894`).*  
@@ -242,6 +242,19 @@ Il percorso sulla sicurezza dei sistemi Agentic è strutturato in **5 Moduli log
   * **Lettura Forense & *Action Rule*:** Eventi chiave (`tool.call`, `tool.result`, `guardrail`, `queue.post`, `effect`) e calcolo del *realised blast radius* (solo agenti distinti che agiscono).
   * **4 Sintomi Osservabili (collegati agli amplificatori):** *Rapid fan-out*, *Cross-domain spread*, *Oscillating retries / feedback loops* e *Queue storm*.
   * **Matrice dei Controlli & *Circuit Breaker*:** Confronto tra *Guardrail*, *Checkpoint*, *Segmentation/Allowlist*, *Circuit Breaker* (diagramma a 3 stati `Closed` $\leftrightarrow$ `Open` $\leftrightarrow$ `Half-open`) e *Kill Switch*; checklist operativa di *Cascade Review*.
+
+* [**`26-agentic-ai-human-agent-trust-asi09-and-provenance-collapse.md`**](26-agentic-ai-human-agent-trust-asi09-and-provenance-collapse.md)  
+  *OWASP ASI09 (Human-Agent Trust Exploitation), Automation Bias, Provenance Collapse & Raw Actions.*  
+  * ***Approval Surface* (`REL-2291` / `m.okafor`):** Approvazione *auditable* (log) vs *informed* (schermo).
+  * ***Automation Bias* & *Mata v. Avianca*:** Errori di commissione e omissione (NASA/Skitka, revisione clinica 2012, CCS 2023); *"la fluidità è gratuita, la correttezza no"*.
+  * ***Provenance Collapse* & *Fake Explainability*:** Perdita della *chain of custody* nei riassunti; casi senza attaccante (*Mata v. Avianca*, *Transluce / OpenAI o3*).
+  * ***Raw Action* (`S-40131`, riga `0017`) & Test Diagnostico:** I 4 fatti omessi dal riassunto e la distinzione tra **ASI09**, **ASI08** e **ASI10**.
+
+* [**`27-agentic-ai-asi09-case-studies-and-eight-controls.md`**](27-agentic-ai-asi09-case-studies-and-eight-controls.md)  
+  *Casi Studio Reali (`AML.CS0026`, `GTG-1002`), Trusted Output Components & Gli Otto Controlli Difensivi.*  
+  * **Caso M365 Copilot (`AML.CS0026` / `AML.T0067.000`):** Citazione manipolata via email non aperta (Michael Bargury, Black Hat USA 2024) e le 4 categorie di *Trusted Output Components*.
+  * **Caso Campagna `GTG-1002` (Anthropic, Nov 2025):** Claude Code su ~30 target, 80–90% autonomia e fallimento del workflow *summary-then-approve*.
+  * **Gap & 8 Controlli Difensivi:** *Consent Laundering*, *Approval Fatigue* (`AML.T0046`), `confirm_raw_action_not_summary`, `show_source_provenance_on_approval`, `require_independent_evidence_for_approval`, `compare_summary_to_planned_action`, `bind_approval_to_specific_action`, `block_side_effects_during_preview`, `cap_approval_requests_per_window` (*stateful*) e `train_reviewers_on_automation_bias`.
 
 ---
 
