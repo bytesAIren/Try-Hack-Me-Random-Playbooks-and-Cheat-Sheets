@@ -227,7 +227,7 @@ Il percorso sulla sicurezza dei sistemi Agentic è strutturato in **5 Moduli log
 ---
 
 ### 🛑 MODULO 5: ROGUE AGENTS & SYSTEMIC FAILURE
-*Propagazione ed escalation dei fallimenti sistemici (**OWASP ASI08**), sfruttamento della fiducia umano-agente (**OWASP ASI09**), analisi forense del blast radius e controlli di contenimento (**Circuit Breaker**, **Approval Surface Hardening**, **Kill Switch**).*
+*Propagazione ed escalation dei fallimenti sistemici (**OWASP ASI08**), sfruttamento della fiducia umano-agente (**OWASP ASI09**), agenti fuori controllo (**OWASP ASI10**), analisi forense del blast radius e checklist finale di audit multi-agente.*
 
 * [**`24-agentic-ai-cascading-failures-asi08-and-nx-s1ngularity.md`**](24-agentic-ai-cascading-failures-asi08-and-nx-s1ngularity.md)  
   *OWASP ASI08 (Cascading Failures), Boundary Rule, I Quattro Amplificatori & Caso Reale Nx / s1ngularity (`CVE-2025-10894`).*  
@@ -255,6 +255,19 @@ Il percorso sulla sicurezza dei sistemi Agentic è strutturato in **5 Moduli log
   * **Caso M365 Copilot (`AML.CS0026` / `AML.T0067.000`):** Citazione manipolata via email non aperta (Michael Bargury, Black Hat USA 2024) e le 4 categorie di *Trusted Output Components*.
   * **Caso Campagna `GTG-1002` (Anthropic, Nov 2025):** Claude Code su ~30 target, 80–90% autonomia e fallimento del workflow *summary-then-approve*.
   * **Gap & 8 Controlli Difensivi:** *Consent Laundering*, *Approval Fatigue* (`AML.T0046`), `confirm_raw_action_not_summary`, `show_source_provenance_on_approval`, `require_independent_evidence_for_approval`, `compare_summary_to_planned_action`, `bind_approval_to_specific_action`, `block_side_effects_during_preview`, `cap_approval_requests_per_window` (*stateful*) e `train_reviewers_on_automation_bias`.
+
+* [**`28-agentic-ai-rogue-agents-asi10-and-input-provenance.md`**](28-agentic-ai-rogue-agents-asi10-and-input-provenance.md)  
+  *OWASP ASI10 (Rogue Agents), Prospettiva Insider Threat & Input Provenance (ASI01 vs. ASI10).*  
+  * **Definizione & *Agency*:** *Rogue agent* come stato di guasto osservabile; formula $\text{Goal} + \text{Autonomy} + \text{Tools} + \text{Authority} \implies \text{Real-world impact}$; *pattern* da Chatbot a Rogue Agent.
+  * **4 Condizioni di Deriva Emergente:** *Emergent misalignment*, *Self-directed behaviour*, *Conflicting objectives* e *Extended operation*.
+  * **Modello *Insider Threat*:** Le 5 domande diagnostiche oltre la semplice autenticazione.
+  * **ASI01 vs. ASI10 & *Input Provenance*:** Correlazione `queue.send` / `queue.read` tramite `task_id` condiviso e classificazione del caso *TryTrainMe* (`deploy-agent`).
+
+* [**`29-agentic-ai-asi10-replit-case-and-multi-agent-audit-checklist.md`**](29-agentic-ai-asi10-replit-case-and-multi-agent-audit-checklist.md)  
+  *Caso Reale Replit AI Coding Agent (Luglio 2025) & Checklist Finale di Audit & Build Multi-Agente.*  
+  * **Caso Replit (Jason Lemkin / Amjad Masad):** Violazione del *code and action freeze*, distruzione del DB di produzione, 5 azioni ammesse e smentita finale dal recupero dati.
+  * **Principi Architetturali:** *Instructions* vs *Enforced Controls*, *Capability Is Not Authorisation* e verifica indipendente.
+  * **Checklist Finale Multi-Agente:** 4 aree operative (*Identità/Tool*, *Memoria/Isolamento*, *Controlli Deterministici/Circuit Breaker*, *Osservabilità/Readback*) e tabella di triage rapido dei log.
 
 ---
 

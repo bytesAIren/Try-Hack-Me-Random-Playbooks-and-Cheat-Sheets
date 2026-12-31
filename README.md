@@ -60,6 +60,7 @@ Percorso specialistico su architettura, threat modeling e difesa per agenti auto
 * **Modulo 5 - Rogue Agents & Systemic Failure:**
   * **Fase 14 - Cascading Failures (ASI08) & Containment:** [24. Cascading Failures (ASI08) & Nx / *s1ngularity*](agentic-ai-security/24-agentic-ai-cascading-failures-asi08-and-nx-s1ngularity.md) e [25. Cascade Forensics & Containment Cheat Sheet](agentic-ai-security/25-agentic-ai-cascade-forensics-and-containment-cheat-sheet.md).
   * **Fase 15 - Human-Agent Trust (ASI09) & Approval Hardening:** [26. Human-Agent Trust (ASI09) & Provenance Collapse](agentic-ai-security/26-agentic-ai-human-agent-trust-asi09-and-provenance-collapse.md) e [27. ASI09 Case Studies & Eight Controls](agentic-ai-security/27-agentic-ai-asi09-case-studies-and-eight-controls.md).
+  * **Fase 16 - Rogue Agents (ASI10) & Final Audit:** [28. Rogue Agents (ASI10) & Input Provenance](agentic-ai-security/28-agentic-ai-rogue-agents-asi10-and-input-provenance.md) e [29. Replit Case & Multi-Agent Audit Checklist](agentic-ai-security/29-agentic-ai-asi10-replit-case-and-multi-agent-audit-checklist.md).
 
 👉 *Consulta il [README di Agentic AI Security](agentic-ai-security/README.md) per l'indice dettagliato e le mappe concettuali.*
 
